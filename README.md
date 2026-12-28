@@ -70,6 +70,30 @@ regeneration, and `prefers-reduced-motion` is respected.
 
 The first run triggers on push; after that it refreshes once a day.
 
+### Private profile, or counting private repos
+
+The workflow's built-in `GITHUB_TOKEN` only sees what any visitor sees. If your
+profile is private when it runs, you get an empty sky and "0 contributions". To
+avoid that, and to count your work in private repos too, use your own token:
+
+1. Create a [classic token](https://github.com/settings/tokens/new?scopes=read:user&description=planetitas)
+   with only the `read:user` scope.
+2. Save it as a secret in your profile repo (it asks you to paste it):
+
+   ```bash
+   gh secret set SPACE_TOKEN -R YOUR_USER/YOUR_USER
+   ```
+
+3. In the `generate space.svg` step, change the token line to:
+
+   ```yaml
+   GITHUB_TOKEN: ${{ secrets.SPACE_TOKEN || secrets.GITHUB_TOKEN }}
+   ```
+
+The image is still public: anyone can see your yearly total and monthly counts,
+private work included, but no repo names. When the token expires the workflow
+fails and the last image stays up until you save a new one.
+
 ## Local preview
 
 ```bash
