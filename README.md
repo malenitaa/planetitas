@@ -107,6 +107,12 @@ open out/space.svg
   rest into asteroids.
 - Months with zero contributions don't get a planet. Empty space is part of
   the look — a quiet year is a minimalist solar system, not a sad one.
+- Window: by default you get the last 365 days, so the oldest month slides out
+  as the current one grows. Add `--calendar-year` to the `node scripts/space.mjs`
+  line to show the current calendar year instead: the sky starts over each
+  January with a single planet and fills up month by month. Until the new year
+  has its first contribution, last year's sky stays up. The year changes at
+  midnight UTC.
 - Language: by default the caption and month labels follow each visitor's
   browser language (English, Spanish, Portuguese, French, Italian, German,
   Chinese or Japanese) and fall back to English. It's one SVG with an SVG
