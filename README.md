@@ -101,6 +101,16 @@ GITHUB_TOKEN=$(gh auth token) node space.mjs your-username out
 open out/space.svg
 ```
 
+## Tests
+
+```bash
+node --test
+```
+
+No token or network needed: the tests run the script against small fixture
+files. `--today 2027-01-02` makes the script pretend it's that day, which is
+how the turn of the year is tested (and a way to preview it).
+
 ## Notes
 
 - Planet size scales with √(contributions), so one wild month doesn't turn the
